@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jilani - Bioengineering Researcher</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: #f8f9fa;
+            padding: 40px 30px;
+            border-right: 1px solid #e9ecef;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .profile {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+            font-weight: 300;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2d3748;
+        }
+
+        .title {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .affiliation {
+            color: #4a5568;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .nav {
+            list-style: none;
+        }
+
+        .nav li {
+            margin-bottom: 8px;
+        }
+
+        .nav a {
+            color: #4a5568;
+            text-decoration: none;
+            font-size: 14px;
+            padding: 8px 12px;
+            display: block;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .nav a:hover, .nav a.active {
+            background: #e6fffa;
+            color: #234e52;
+        }
+
+        .contact-info {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 13px;
+        }
+
+        .contact-info a {
+            color: #4299e1;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            padding: 60px 80px;
+            max-width: 900px;
+        }
+
+        .section {
+            margin-bottom: 60px;
+            scroll-margin-top: 20px;
+        }
+
+        .section h2 {
+            font-size: 28px;
+            margin-bottom: 24px;
+            color: #1a202c;
+            font-weight: 600;
+        }
+
+        .badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #edf2f7;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #4a5568;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .badge.highlight {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 500;
+        }
+
+        .intro-text {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #4a5568;
+            margin-bottom: 20px;
+        }
+
+        .research-item, .pub-item, .award-item {
+            margin-bottom: 32px;
+        }
+
+        .research-item h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #2d3748;
+        }
+
+        .research-meta {
+            font-size: 13px;
+            color: #718096;
+            margin-bottom: 12px;
+        }
+
+        .research-item ul {
+            margin-left: 20px;
+            color: #4a5568;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .pub-item {
+            padding: 16px;
+            background: #f7fafc;
+            border-left: 3px solid #4299e1;
+            border-radius: 4px;
+        }
+
+        .pub-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #2d3748;
+        }
+
+        .pub-authors {
+            font-size: 13px;
+            color: #718096;
+            font-style: italic;
+        }
+
+        .pub-venue {
+            font-size: 13px;
+            color: #4a5568;
+            margin-top: 4px;
+        }
+
+        .cv-section {
+            background: #f7fafc;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .cv-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .button {
+            padding: 10px 24px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: inline-block;
+        }
+
+        .button.primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .button.primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .button.secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .button.secondary:hover {
+            background: #f7f7ff;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: static;
+                width: 100%;
+                height: auto;
+            }
+            
+            .main-content {
+                margin-left: 0;
+                padding: 40px 20px;
+            }
+            
+            .container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="profile">
+                <div class="profile-img">JI</div>
+                <h1>Jilani</h1>
+                <div class="title">PhD Candidate</div>
+                <div class="affiliation">Bioengineering</div>
+                <div class="affiliation">[Your University]</div>
+            </div>
+            
+            <nav>
+                <ul class="nav">
+                    <li><a href="#about" class="active">About</a></li>
+                    <li><a href="#research">Research</a></li>
+                    <li><a href="#publications">Publications</a></li>
+                    <li><a href="#cv">CV</a></li>
+                </ul>
+            </nav>
+            
+            <div class="contact-info">
+                <a href="mailto:your.email@university.edu">your.email@university.edu</a>
+                <a href="https://linkedin.com/in/yourprofile" target="_blank">LinkedIn</a>
+                <a href="#">ORCID</a>
+                <a href="https://scholar.google.com/citations?user=YOURID" target="_blank">Google Scholar</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- About Section -->
+            <section id="about" class="section">
+                <h2>About Me</h2>
+                
+                <div class="badge-container">
+                    <span class="badge highlight">Bioengineering PhD</span>
+                    <span class="badge">Tissue Engineering</span>
+                    <span class="badge">Regenerative Medicine</span>
+                    <span class="badge">Biomaterials</span>
+                </div>
+
+                <p class="intro-text">
+                    I'm a bioengineering researcher passionate about advancing interdisciplinary research at the 
+                    intersection of engineering, biology, and medicine. My work focuses on developing innovative 
+                    solutions for complex biomedical challenges through tissue engineering and regenerative medicine approaches.
+                </p>
+                
+                <p class="intro-text">
+                    My research explores cellular microenvironments, biomaterial design, and stem cell engineering 
+                    to understand fundamental biological processes and develop therapeutic strategies.
+                </p>
+            </section>
+
+            <!-- Research Section -->
+            <section id="research" class="section">
+                <h2>Research Experience</h2>
+                
+                <div class="research-item">
+                    <h3>Biomaterial Development for Tissue Engineering</h3>
+                    <div class="research-meta">[Your Lab] | [Start Date] – Present</div>
+                    <ul>
+                        <li>Developing novel biomaterials with tunable mechanical and biological properties</li>
+                        <li>Investigating cell-material interactions in 3D microenvironments</li>
+                        <li>Optimizing scaffold design for enhanced tissue regeneration</li>
+                    </ul>
+                </div>
+
+                <div class="research-item">
+                    <h3>Stem Cell Engineering</h3>
+                    <div class="research-meta">[Previous Lab] | [Dates]</div>
+                    <ul>
+                        <li>Directed differentiation of stem cells for regenerative medicine applications</li>
+                        <li>Characterization of cellular phenotypes using advanced imaging techniques</li>
+                        <li>Development of culture systems for maintaining cell functionality</li>
+                    </ul>
+                </div>
+
+                <div class="research-item">
+                    <h3>Computational Modeling of Biological Systems</h3>
+                    <div class="research-meta">[Lab/Institution] | [Dates]</div>
+                    <ul>
+                        <li>Built computational models to predict cellular behavior in engineered environments</li>
+                        <li>Developed image analysis pipelines for quantitative biology</li>
+                        <li>Integration of experimental and computational approaches</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Publications Section -->
+            <section id="publications" class="section">
+                <h2>Selected Publications</h2>
+                
+                <div class="pub-item">
+                    <div class="pub-title">Title of Your Recent Publication</div>
+                    <div class="pub-authors">Jilani et al.</div>
+                    <div class="pub-venue">Journal Name, 2024 (Under Review)</div>
+                </div>
+
+                <div class="pub-item">
+                    <div class="pub-title">Another Important Publication Title</div>
+                    <div class="pub-authors">Jilani, Co-author, Senior Author</div>
+                    <div class="pub-venue">Conference Proceedings, 2023</div>
+                </div>
+
+                <div class="pub-item">
+                    <div class="pub-title">Previous Research Publication</div>
+                    <div class="pub-authors">Author list including Jilani</div>
+                    <div class="pub-venue">Journal/Conference, 2022</div>
+                </div>
+            </section>
+
+            <!-- CV Section -->
+            <section id="cv" class="section">
+                <h2>Curriculum Vitae</h2>
+                <div class="cv-section">
+                    <p>View my complete academic background, research experience, and professional achievements.</p>
+                    <div class="cv-buttons">
+                        <a href="Jilani%20CV.pdf" target="_blank" class="button primary">View CV</a>
+                        <a href="Jilani%20CV.pdf" download class="button secondary">Download CV</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('.nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+                
+                // Update active state
+                document.querySelectorAll('.nav a').forEach(a => a.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Update active nav item on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('.section');
+            const navLinks = document.querySelectorAll('.nav a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
